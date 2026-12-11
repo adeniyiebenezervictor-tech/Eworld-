@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>eWorld – Flyer, Graphic & Website Design</title>
+<meta name="description" content="eWorld offers flyer design, graphic design and website design. Message us on WhatsApp today.">
+<style>
+:root{--bg:#07080d;--text:#eef0f6;--muted:#a3abbd;--a:#7c5cff;--b:#22d3ee;--glass:rgba(255,255,255,.07);--gb:rgba(255,255,255,.14)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;overflow-x:hidden;padding-bottom:110px}
+a{color:inherit;text-decoration:none}
+
+/* Background glow blobs (make the glass visible) */
+.blob{position:fixed;border-radius:50%;filter:blur(90px);opacity:.45;z-index:-1}
+.b1{width:360px;height:360px;background:var(--a);top:-80px;left:-80px}
+.b2{width:320px;height:320px;background:var(--b);top:40%;right:-100px}
+.b3{width:300px;height:300px;background:#ff4fa3;bottom:-80px;left:20%}
+
+/* Glass */
+.glass{background:var(--glass);border:1px solid var(--gb);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:18px}
+
+/* Intro animation (about 3.5 seconds) */
+#intro{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;animation:introOut .6s ease 3s forwards}
+#intro .logo{font-size:clamp(3rem,14vw,6rem);font-weight:800;letter-spacing:-2px;animation:pop 1.4s ease both}
+#intro .logo span{background:linear-gradient(135deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+#intro .tag{color:var(--muted);margin-top:8px;animation:fade 1s ease 1s both}
+#intro .bar{width:160px;height:3px;background:var(--gb);border-radius:3px;margin-top:28px;overflow:hidden}
+#intro .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--b));animation:load 3s ease forwards}
+@keyframes pop{0%{opacity:0;transform:scale(.6) translateY(20px);filter:blur(10px)}100%{opacity:1;transform:none;filter:none}}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes load{to{width:100%}}
+@keyframes introOut{to{opacity:0;visibility:hidden;pointer-events:none}}
+
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* eWorld stays fixed at the top-left */
+.brand{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:14px;z-index:60;padding:8px 18px;border-radius:999px;font-size:1.25rem;font-weight:800;letter-spacing:-.5px;background:rgba(255,255,255,.1);border:1px solid var(--gb);box-shadow:0 6px 24px rgba(0,0,0,.4);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.brand span{background:linear-gradient(135deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Glass pill navbar fixed at the bottom, with a sliding blue indicator */
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;width:fit-content;max-width:calc(100% - 16px);display:flex;align-items:center;gap:2px;padding:8px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid var(--gb);box-shadow:0 8px 30px rgba(0,0,0,.45);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+nav .ind{position:absolute;top:8px;bottom:8px;left:0;width:0;border-radius:999px;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 4px 16px rgba(124,92,255,.5);transition:transform .4s cubic-bezier(.4,.1,.2,1),width .4s cubic-bezier(.4,.1,.2,1);z-index:0}
+nav a{position:relative;z-index:1;padding:10px 16px;border-radius:999px;font-size:.92rem;font-weight:600;color:var(--muted);white-space:nowrap;transition:color .25s}
+nav a.active{color:#fff}
+@media(max-width:420px){nav a{padding:9px 10px;font-size:.8rem}}
+
+.btn{display:inline-block;padding:12px 24px;border-radius:12px;font-weight:600;background:linear-gradient(135deg,var(--a),var(--b));color:#fff;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.wa{background:#25d366;color:#06220f}
+.btn.gl{background:var(--glass);border:1px solid var(--gb);backdrop-filter:blur(10px);color:var(--text)}
+
+.hero{text-align:center;padding:110px 0 40px}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.1;letter-spacing:-1.5px;margin-bottom:18px}
+.grad{background:linear-gradient(135deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:560px;margin:0 auto;font-size:1.1rem}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+section{padding:50px 0;scroll-margin-top:70px}
+h2{text-align:center;font-size:clamp(1.6rem,4vw,2.3rem);letter-spacing:-.5px;margin-bottom:10px}
+.sub{text-align:center;color:var(--muted);margin-bottom:36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+
+/* Service cards joined with their pictures */
+.card{overflow:hidden;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--b)}
+.pic{height:180px;border-bottom:1px solid var(--gb)}
+.pic svg{width:100%;height:100%;display:block}
+.card .body{padding:22px 24px 26px}
+.card h3{margin-bottom:6px;font-size:1.2rem}
+.card p{color:var(--muted);font-size:.95rem}
+
+.about{padding:36px;text-align:center}
+.about p{color:var(--muted);max-width:640px;margin:0 auto 12px}
+
+.contact{padding:48px 24px;text-align:center}
+.contact p{color:var(--muted);margin:10px 0 26px}
+.mail{display:block;margin-top:16px;color:var(--b);word-break:break-all}
+
+
+/* Login + message form */
+[hidden]{display:none!important}
+.note{color:var(--muted);font-size:.95rem;margin:0 0 16px!important}
+.who{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;color:var(--text);font-weight:600}
+.who img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.linkbtn{background:none;border:none;color:var(--b);font:inherit;cursor:pointer;text-decoration:underline}
+textarea,.field{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--gb);border-radius:12px;color:var(--text);font:inherit;padding:12px 14px;outline:none}
+textarea:focus,.field:focus{border-color:var(--b)}
+textarea{min-height:110px;resize:vertical;margin-bottom:12px}
+button.btn{border:none;cursor:pointer;font:inherit;font-weight:600}
+.status{min-height:1.4em;margin:12px 0 0!important;font-size:.92rem}
+.status.ok{color:#25d366}.status.err{color:#ff6b81}
+.sep{height:1px;background:var(--gb);margin:22px auto;max-width:420px}
+.modal{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.dialog{width:100%;max-width:400px;padding:28px 24px;position:relative;background:rgba(20,22,34,.75)}
+.dialog h3{text-align:center;font-size:1.4rem;margin-bottom:4px}
+.dialog .sm{text-align:center;color:var(--muted);font-size:.9rem;margin-bottom:18px}
+.dialog .field{margin-bottom:10px}
+.dialog .btn{width:100%;text-align:center}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:12px;border-radius:12px;border:none;cursor:pointer;background:#fff;color:#1f1f1f;font:inherit;font-weight:600;margin-bottom:14px}
+.or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.85rem;margin:6px 0 14px}
+.or:before,.or:after{content:"";flex:1;height:1px;background:var(--gb)}
+.close{position:absolute;top:10px;right:14px;background:none;border:none;color:var(--muted);font-size:1.6rem;cursor:pointer}
+.swap{text-align:center;margin-top:14px;color:var(--muted);font-size:.9rem}
+
+/* Profile button (top-right, shown after login) */
+.profile{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:14px;z-index:60}
+.pbtn{width:46px;height:46px;border-radius:50%;padding:0;overflow:hidden;display:flex;align-items:center;justify-content:center;font:inherit;font-weight:800;font-size:1.1rem;color:#fff;cursor:pointer;background:linear-gradient(135deg,var(--a),var(--b));border:2px solid var(--gb);box-shadow:0 6px 24px rgba(0,0,0,.4)}
+.pbtn img{width:100%;height:100%;object-fit:cover;display:block}
+.pmenu{position:absolute;right:0;top:56px;min-width:240px;padding:16px;display:none;background:rgba(20,22,34,.8)}
+.pmenu.open{display:block}
+.pmenu .pn{font-weight:700;word-break:break-word}
+.pmenu .pe{color:var(--muted);font-size:.85rem;margin-bottom:12px;word-break:break-all}
+.pmenu button{display:block;width:100%;text-align:left;background:rgba(255,255,255,.07);border:1px solid var(--gb);border-radius:10px;color:var(--text);font:inherit;padding:10px 12px;margin-top:8px;cursor:pointer}
+.pmenu button:hover{border-color:var(--b)}
+
+.loginTop{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:14px;z-index:60;padding:11px 20px;border-radius:999px;font:inherit;font-weight:700;color:#fff;cursor:pointer;background:linear-gradient(135deg,var(--a),var(--b));border:1px solid var(--gb);box-shadow:0 6px 24px rgba(0,0,0,.4)}
+
+/* Login gate: after the intro, only the login screen shows until the visitor logs in */
+body.locked{overflow:hidden;height:100vh}
+body.locked .wrap,body.locked nav,body.locked .brand,body.locked .profile{visibility:hidden}
+body.locked .close{display:none}
+.modal{background:rgba(7,8,13,.45)}
+
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 0}
+</style>
+</head>
+<body class="locked">
+
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+<!-- Intro -->
+<div id="intro">
+  <div class="logo">e<span>World</span></div>
+  <div class="tag">Design that speaks</div>
+  <div class="bar"><i></i></div>
+</div>
+
+<div class="wrap">
+  <div class="brand">e<span>World</span></div>
+
+  <header class="hero" id="home">
+    <h1>We design <span class="grad">brands people remember</span></h1>
+    <p>eWorld creates eye-catching flyers, graphics and websites that help your business stand out and win more customers.</p>
+  </header>
+
+  <section id="services">
+    <h2>Our Services</h2>
+    <p class="sub">Creative design for businesses, events and brands.</p>
+    <div class="grid">
+
+      <div class="card glass">
+        <div class="pic">
+          <svg viewBox="0 0 300 180" preserveAspectRatio="xMidYMid slice" aria-label="Flyer design">
+            <defs>
+              <linearGradient id="fbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#ff4fa3"/></linearGradient>
+              <linearGradient id="fhd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#7c5cff"/></linearGradient>
+            </defs>
+            <rect width="300" height="180" fill="url(#fbg)"/>
+            <g transform="rotate(-8 90 90)"><rect x="40" y="26" width="96" height="136" rx="8" fill="#fff" opacity=".35"/></g>
+            <rect x="100" y="14" width="104" height="152" rx="8" fill="#fff"/>
+            <rect x="110" y="24" width="84" height="46" rx="6" fill="url(#fhd)"/>
+            <circle cx="152" cy="47" r="14" fill="#fff" opacity=".9"/>
+            <rect x="110" y="80" width="64" height="8" rx="4" fill="#1b1f2e"/>
+            <rect x="110" y="95" width="84" height="5" rx="2.5" fill="#b7bdd0"/>
+            <rect x="110" y="106" width="76" height="5" rx="2.5" fill="#b7bdd0"/>
+            <rect x="110" y="117" width="80" height="5" rx="2.5" fill="#b7bdd0"/>
+            <rect x="110" y="136" width="46" height="18" rx="9" fill="#ff4fa3"/>
+            <circle cx="238" cy="50" r="22" fill="#fff" opacity=".18"/>
+            <circle cx="252" cy="140" r="14" fill="#22d3ee" opacity=".6"/>
+          </svg>
+        </div>
+        <div class="body"><h3>Flyer Design</h3><p>Bold, professional flyers for promotions, events, churches and product launches.</p></div>
+      </div>
+
+      <div class="card glass">
+        <div class="pic">
+          <svg viewBox="0 0 300 180" preserveAspectRatio="xMidYMid slice" aria-label="Graphic design">
+            <defs>
+              <linearGradient id="gbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#7c5cff"/></linearGradient>
+            </defs>
+            <rect width="300" height="180" fill="url(#gbg)"/>
+            <circle cx="105" cy="85" r="46" fill="#ff4fa3" opacity=".85"/>
+            <rect x="120" y="45" width="84" height="84" rx="10" fill="#fff" opacity=".85" transform="rotate(12 162 87)"/>
+            <polygon points="215,40 262,130 168,130" fill="#ffb347" opacity=".9"/>
+            <path d="M30 150 C 80 100, 130 170, 180 120 S 250 120, 275 150" fill="none" stroke="#07080d" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="30" cy="150" r="5" fill="#fff" stroke="#07080d" stroke-width="2"/>
+            <circle cx="180" cy="120" r="5" fill="#fff" stroke="#07080d" stroke-width="2"/>
+            <circle cx="275" cy="150" r="5" fill="#fff" stroke="#07080d" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="body"><h3>Graphic Design</h3><p>Logos, social media posts, banners, business cards and full brand visuals.</p></div>
+      </div>
+
+      <div class="card glass">
+        <div class="pic">
+          <svg viewBox="0 0 300 180" preserveAspectRatio="xMidYMid slice" aria-label="Website design">
+            <defs>
+              <linearGradient id="wbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9f43"/><stop offset="1" stop-color="#ff4fa3"/></linearGradient>
+              <linearGradient id="whr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+            </defs>
+            <rect width="300" height="180" fill="url(#wbg)"/>
+            <rect x="34" y="22" width="232" height="140" rx="10" fill="#0e111a"/>
+            <rect x="34" y="22" width="232" height="20" rx="10" fill="#1b2030"/>
+            <circle cx="48" cy="32" r="3.5" fill="#ff5f56"/><circle cx="60" cy="32" r="3.5" fill="#ffbd2e"/><circle cx="72" cy="32" r="3.5" fill="#27c93f"/>
+            <rect x="46" y="50" width="40" height="6" rx="3" fill="#7c5cff"/>
+            <rect x="200" y="50" width="54" height="6" rx="3" fill="#3a4157"/>
+            <rect x="46" y="64" width="208" height="44" rx="6" fill="url(#whr)"/>
+            <rect x="60" y="76" width="80" height="8" rx="4" fill="#fff"/>
+            <rect x="60" y="91" width="56" height="5" rx="2.5" fill="#fff" opacity=".7"/>
+            <rect x="46" y="118" width="64" height="34" rx="6" fill="#1b2030"/>
+            <rect x="118" y="118" width="64" height="34" rx="6" fill="#1b2030"/>
+            <rect x="190" y="118" width="64" height="34" rx="6" fill="#1b2030"/>
+          </svg>
+        </div>
+        <div class="body"><h3>Website Design</h3><p>Modern, mobile-friendly websites and landing pages that turn visitors into customers.</p></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="about glass">
+      <h2>About Us</h2>
+      <p>eWorld is a creative design studio that helps businesses look professional and get noticed.</p>
+      <p>From flyers and logos to full websites, we turn your ideas into designs that attract attention and build trust. Fast delivery, fair prices and friendly service.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact glass">
+      <h2>Contact Us</h2>
+      <p>Tell us about your project and let's bring it to life.</p>
+
+      <div id="outView">
+        <p class="note">Create an account or log in, so we know who is messaging us.</p>
+        <button class="btn" id="openLogin" type="button">Log in / Create account</button>
+      </div>
+
+      <div id="inView" hidden>
+        <div class="who"><img id="avatar" alt="" hidden><span id="whoText"></span><button class="linkbtn" id="logoutBtn" type="button">Sign out</button></div>
+        <textarea id="msg" placeholder="Write your message here..."></textarea>
+        <button class="btn" id="sendBtn" type="button">Send message</button>
+      </div>
+      <p class="status" id="status"></p>
+
+      <div class="sep"></div>
+      <p class="note">Or reach us directly:</p>
+      <div class="cta">
+        <a class="btn wa" href="https://wa.me/2349013564514?text=Hello%20eWorld%2C%20I%20would%20like%20to%20order%20a%20design.">Message us on WhatsApp</a>
+        <a class="btn gl" href="mailto:adeniyiebenezervictor@gmail.com">Send an email</a>
+      </div>
+      <a class="mail" href="mailto:adeniyiebenezervictor@gmail.com">adeniyiebenezervictor@gmail.com</a>
+    </div>
+  </section>
+
+  <footer>© 2026 eWorld. All rights reserved.</footer>
+</div>
+
+<!-- Glass navbar at the bottom -->
+<nav id="nav">
+  <span class="ind"></span>
+  <a href="#home">Home</a>
+  <a href="#services">Services</a>
+  <a href="#about">About us</a>
+  <a href="#contact">Send message</a>
+</nav>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav'),ind=nav.querySelector('.ind');
+  var links=[].slice.call(nav.querySelectorAll('a')),current=links[0],lock=false,lt;
+  function move(a){
+    current=a;
+    ind.style.width=a.offsetWidth+'px';
+    ind.style.transform='translateX('+a.offsetLeft+'px)';
+    links.forEach(function(l){l.classList.toggle('active',l===a)});
+  }
+  links.forEach(function(l){
+    l.addEventListener('click',function(){
+      lock=true;clearTimeout(lt);lt=setTimeout(function(){lock=false},900);
+      move(l);
+    });
+  });
+  var ids=['home','services','about','contact'];
+  function spy(){
+    if(lock)return;
+    var y=window.innerHeight*0.4,cur='home';
+    ids.forEach(function(id){
+      var el=document.getElementById(id);
+      if(el&&el.getBoundingClientRect().top<=y)cur=id;
+    });
+    if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4)cur='contact';
+    var a=links.filter(function(l){return l.getAttribute('href')==='#'+cur})[0];
+    if(a&&a!==current)move(a);
+  }
+  window.addEventListener('scroll',spy,{passive:true});
+  window.addEventListener('resize',function(){move(current)});
+  window.addEventListener('load',function(){move(current);spy()});
+  move(current);
+})();
+</script>
+
+
+<button class="loginTop" id="loginTop" type="button" hidden>Log in</button>
+
+<!-- Profile menu (visible after login) -->
+<div class="profile" id="profile" hidden>
+  <button class="pbtn" id="profileBtn" type="button" aria-label="Profile"><img id="pImg" alt="" hidden><span id="pInit"></span></button>
+  <div class="pmenu glass" id="profileMenu">
+    <div class="pn" id="pName"></div>
+    <div class="pe" id="pEmail"></div>
+    <button id="pSwitch" type="button">Switch account</button>
+    <button id="pSignOut" type="button">Sign out</button>
+  </div>
+</div>
+
+<!-- Login / Create account dialog -->
+<div class="modal" id="modal">
+  <div class="dialog glass">
+    <button class="close" id="closeModal" type="button" aria-label="Close">&times;</button>
+    <h3 id="dTitle">Welcome back</h3>
+    <p class="sm" id="dSub">Log in to continue to eWorld</p>
+    <button class="gbtn" id="googleBtn" type="button">
+      <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.5l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.7 7l7.3 5.7c4.3-4 6.8-9.9 6.8-17.2z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.3-5.7c-2 1.4-4.7 2.3-8.6 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+      Continue with Google
+    </button>
+    <div class="or">or</div>
+    <input class="field" id="fName" type="text" placeholder="Your name" autocomplete="name" hidden>
+    <input class="field" id="fEmail" type="email" placeholder="Email" autocomplete="email">
+    <input class="field" id="fPass" type="password" placeholder="Password (min 6 characters)" autocomplete="current-password">
+    <button class="btn" id="submitBtn" type="button">Log in</button>
+    <p class="status err" id="dErr"></p>
+    <p class="swap"><span id="swapText">New here?</span> <button class="linkbtn" id="swapBtn" type="button">Create an account</button></p>
+  </div>
+</div>
+
+<script>setTimeout(function(){if(!window.__authReady)document.body.classList.remove("locked")},10000);</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* ====== PASTE YOUR FIREBASE SETTINGS HERE (from Firebase > Project settings > Your apps) ====== */
+const firebaseConfig = {
+  apiKey: "AIzaSyDYsgLhh23XCWy2KxPBmH9t1WN9R0qILao",
+  authDomain: "eworld-c4123.firebaseapp.com",
+  projectId: "eworld-c4123",
+  storageBucket: "eworld-c4123.firebasestorage.app",
+  messagingSenderId: "477993594391",
+  appId: "1:477993594391:web:f041e453fb70c09574f652"
+};
+/* ================================================================================================ */
+
+const $ = id => document.getElementById(id);
+const configured = !firebaseConfig.apiKey.startsWith("PASTE");
+if (!configured) document.body.classList.remove("locked");
+let auth, db, mode = "login";
+
+function nice(e){
+  const c = e && e.code || "";
+  if (c === "auth/popup-closed-by-user" || c === "auth/cancelled-popup-request") return "Sign-in was cancelled.";
+  if (c === "auth/email-already-in-use") return "This email already has an account. Please log in.";
+  if (["auth/invalid-credential","auth/wrong-password","auth/user-not-found"].includes(c)) return "Wrong email or password.";
+  if (c === "auth/weak-password") return "Password must be at least 6 characters.";
+  if (c === "auth/invalid-email") return "Please enter a valid email.";
+  if (c === "auth/unauthorized-domain") return "This website address is not added in Firebase yet.";
+  if (c === "auth/popup-blocked") return "Your browser blocked the Google window. Allow pop-ups and try again.";
+  return "Something went wrong. Please try again.";
+}
+function setMode(m){
+  mode = m;
+  const signup = m === "signup";
+  $("fName").hidden = !signup;
+  $("dTitle").textContent = signup ? "Create your account" : "Welcome back";
+  $("dSub").textContent = signup ? "Join eWorld to continue" : "Log in to continue to eWorld";
+  $("submitBtn").textContent = signup ? "Create account" : "Log in";
+  $("swapText").textContent = signup ? "Already have an account?" : "New here?";
+  $("swapBtn").textContent = signup ? "Log in" : "Create an account";
+  $("fPass").autocomplete = signup ? "new-password" : "current-password";
+  $("dErr").textContent = "";
+}
+function openModal(){
+  if (!configured){ const s=$("status"); s.className="status err"; s.textContent="Login is not set up yet. Add your Firebase settings first."; return; }
+  setMode("login"); $("modal").classList.add("open");
+}
+function closeModal(){ $("modal").classList.remove("open"); }
+
+$("openLogin").onclick = openModal;
+$("closeModal").onclick = closeModal;
+$("modal").addEventListener("click", e => { if (e.target.id === "modal" && !document.body.classList.contains("locked")) closeModal(); });
+$("swapBtn").onclick = () => setMode(mode === "login" ? "signup" : "login");
+
+if (configured){
+  const app = initializeApp(firebaseConfig);
+  auth = getAuth(app);
+  db = getFirestore(app);
+
+  $("googleBtn").onclick = async () => {
+    $("dErr").textContent = "";
+    try {
+      const p = new GoogleAuthProvider();
+      p.setCustomParameters({ prompt: "select_account" }); // always show the Google account list
+      await signInWithPopup(auth, p);
+      closeModal();
+    } catch(e){ $("dErr").textContent = nice(e); }
+  };
+
+  $("submitBtn").onclick = async () => {
+    $("dErr").textContent = "";
+    const email = $("fEmail").value.trim(), pass = $("fPass").value, name = $("fName").value.trim();
+    if (!email || !pass){ $("dErr").textContent = "Enter your email and password."; return; }
+    if (mode === "signup" && !name){ $("dErr").textContent = "Please enter your name."; return; }
+    try {
+      if (mode === "signup"){
+        const cred = await createUserWithEmailAndPassword(auth, email, pass);
+        await updateProfile(cred.user, { displayName: name });
+        $("whoText").textContent = "Signed in as " + name;
+        renderProfile(auth.currentUser);
+      } else {
+        await signInWithEmailAndPassword(auth, email, pass);
+      }
+      closeModal();
+    } catch(e){ $("dErr").textContent = nice(e); }
+  };
+
+  $("logoutBtn").onclick = () => signOut(auth);
+
+  function renderProfile(user){
+    $("profile").hidden = !user;
+    if (!user) return;
+    const label = user.displayName || user.email || "?";
+    $("pName").textContent = user.displayName || "Your account";
+    $("pEmail").textContent = user.email || "";
+    const img = $("pImg"), ini = $("pInit");
+    if (user.photoURL){ img.src = user.photoURL; img.hidden = false; ini.hidden = true; }
+    else { img.hidden = true; ini.hidden = false; ini.textContent = label.charAt(0).toUpperCase(); }
+  }
+  const pm = $("profileMenu");
+  $("profileBtn").onclick = e => { e.stopPropagation(); pm.classList.toggle("open"); };
+  document.addEventListener("click", e => { if (!$("profile").contains(e.target)) pm.classList.remove("open"); });
+  $("pSignOut").onclick = () => { pm.classList.remove("open"); signOut(auth); };
+  $("pSwitch").onclick = async () => { pm.classList.remove("open"); await signOut(auth); openModal(); };
+  let firstAuth = true;
+  onAuthStateChanged(auth, user => {
+    window.__authReady = true;
+    renderProfile(user);
+    $("loginTop").hidden = true;
+    if (user){
+      document.body.classList.remove("locked");   // logged in: show the main page
+      closeModal();
+      window.scrollTo(0, 0);
+    } else {
+      document.body.classList.add("locked");      // not logged in: login screen only
+      const wait = firstAuth ? Math.max(300, 3700 - performance.now()) : 0;
+      setTimeout(() => { if (!auth.currentUser) openModal(); }, wait);
+    }
+    firstAuth = false;
+  });
+
+  onAuthStateChanged(auth, user => {
+    $("outView").hidden = !!user;
+    $("inView").hidden = !user;
+    $("status").textContent = "";
+    if (user){
+      $("whoText").textContent = "Signed in as " + (user.displayName || user.email);
+      const a = $("avatar");
+      if (user.photoURL){ a.src = user.photoURL; a.hidden = false; } else { a.hidden = true; }
+    }
+  });
+
+  $("sendBtn").onclick = async () => {
+    const user = auth.currentUser, text = $("msg").value.trim(), st = $("status");
+    if (!user) return;
+    if (!text){ st.className = "status err"; st.textContent = "Please write a message first."; return; }
+    st.className = "status"; st.textContent = "Sending...";
+    try {
+      await addDoc(collection(db, "messages"), {
+        uid: user.uid,
+        name: user.displayName || "",
+        email: user.email || "",
+        message: text,
+        createdAt: serverTimestamp()
+      });
+      $("msg").value = "";
+      st.className = "status ok"; st.textContent = "Message sent. Thank you, we will reply soon!";
+    } catch(e){
+      st.className = "status err"; st.textContent = "Could not send. Please try again.";
+    }
+  };
+}
+</script>
+
+</body>
+</html>
